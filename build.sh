@@ -9,6 +9,8 @@ cp index.html book.html 404.html robots.txt sitemap.xml llms.txt _headers dist/
 cp -R css js treatments dist/
 cp -R assets/brand assets/photos dist/assets/
 cp assets/og-image.jpg dist/assets/
+# Structured data (JSON-LD) written into the HTML, so search engines need no JavaScript to see it.
+node scripts/structured-data.mjs dist
 # Cache-busting: add a content fingerprint to the CSS and JS links, so a new deploy
 # is never paired with a stale cached copy (they are cached for a day).
 css_v=$(cksum css/styles.css | cut -d' ' -f1)

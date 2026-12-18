@@ -110,74 +110,8 @@ const CLINIC = {
   };
   $$("[data-link]").forEach((a) => { a.href = links[a.dataset.link]; });
 
-  /* Structured data ------------------------------------------------------
-     The clinic (Dentist) on the home and booking pages, built from CLINIC.
-     Each page's questions (FAQPage) are read from its [data-faq] lists.
-     Breadcrumbs and the treatment pages' markup are written in the HTML. */
-  const addLd = (data) => {
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.textContent = JSON.stringify(data);
-    document.head.append(ld);
-  };
-  const siteUrl = clean(CLINIC.url).replace(/\/?$/, "/");
-  const pageType = document.body.dataset.page;
-
-  if (pageType === "home") {
-    addLd({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: CLINIC.name,
-      url: siteUrl,
-      inLanguage: "en-IN",
-      publisher: { "@id": siteUrl + "#clinic" }
-    });
-  }
-
-  if (pageType === "home" || pageType === "book") {
-    addLd({
-      "@context": "https://schema.org",
-      "@type": "Dentist",
-      "@id": siteUrl + "#clinic",
-      name: CLINIC.name,
-      url: siteUrl,
-      image: siteUrl + "assets/og-image.jpg",
-      logo: siteUrl + "assets/brand/apple-touch-icon.png",
-      medicalSpecialty: "Dentistry",
-      areaServed: CLINIC.areaServed,
-      hasMap: clean(CLINIC.mapLinkUrl),
-      sameAs: CLINIC.profiles.filter((v) => v && !isPlaceholder(v)),
-      employee: { "@type": "Person", name: clean(CLINIC.doctorName), jobTitle: `${CLINIC.doctorRole}, ${CLINIC.doctorSpecialisation}` },
-      telephone: [clean(CLINIC.phone).replace(/\s/g, ""), CLINIC.landlineDial],
-      email: clean(CLINIC.email),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: clean(CLINIC.addressLine),
-        addressLocality: `${CLINIC.locality}, ${CLINIC.city}`,
-        addressRegion: CLINIC.region,
-        postalCode: clean(CLINIC.postalCode),
-        addressCountry: "IN"
-      },
-      openingHours: clean(CLINIC.openingHoursSchema),
-      priceRange: "$$",
-      currenciesAccepted: "INR",
-      availableService: [
-        { "@type": "MedicalProcedure", name: "General Dentistry and Teeth Cleaning", url: siteUrl + "treatments/general-dentistry/" },
-        { "@type": "MedicalProcedure", name: "Cosmetic Dentistry and Smile Design", url: siteUrl + "treatments/cosmetic-dentistry/" },
-        { "@type": "MedicalProcedure", name: "Dental Implants", url: siteUrl + "treatments/dental-implants/" },
-        { "@type": "MedicalProcedure", name: "Orthodontics and Clear Aligners", url: siteUrl + "treatments/braces-and-aligners/" },
-        { "@type": "MedicalProcedure", name: "Root Canal Treatment (RCT)", url: siteUrl + "treatments/root-canal-treatment/" },
-        { "@type": "MedicalProcedure", name: "Pediatric and Children's Dentistry", url: siteUrl + "treatments/childrens-dentistry/" }
-      ]
-    });
-  }
-
-  const faqs = $$("[data-faq] .disclosure").map((d) => ({
-    "@type": "Question",
-    name: $(".disclosure-title", d).textContent.trim(),
-    acceptedAnswer: { "@type": "Answer", text: $(".disclosure-body", d).textContent.replace(/\s+/g, " ").trim() }
-  }));
-  if (faqs.length) addLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs });
+  /* Structured data (the clinic, the site and each page's questions) is written
+     into the HTML at build time by scripts/structured-data.mjs, from CLINIC above. */
 
   /* Menu: a full-screen panel. While it is open, the page behind is inert -- */
   const toggle = $(".menu-toggle");

@@ -30,7 +30,7 @@ Working files in this folder (don't upload it to the host):
 | CDN | Cloudflare Pages serves from Cloudflare's CDN. A separate BunnyCDN isn't needed at this traffic. |
 | Caching | `_headers` caches photos for 30 days and CSS/JS for a day |
 | On-page best practice | One `h1` per page, with the target phrase in it. A title of up to about 60 characters and a meta description of up to about 155. Descriptive alt text. Open Graph and Twitter cards. |
-| Structured data | `Dentist` (with address, hours, map, profiles and the doctor) and `WebSite` on the home page. `BreadcrumbList` on every inner page. `MedicalWebPage` and `MedicalProcedure` on each treatment page. `FAQPage` built from each page's questions. |
+| Structured data | `Dentist` (with address, hours, map, profiles and the doctor) and `WebSite` on the home page. `BreadcrumbList` on every inner page. `MedicalWebPage` and `MedicalProcedure` on each treatment page. `FAQPage` built from each page's questions. The clinic, site and FAQ markup is written into the HTML at build time (`scripts/structured-data.mjs`, from `CLINIC` in `js/main.js`), so it needs no JavaScript to be read. |
 | 404 page | `404.html` links back to the main pages |
 
 **At launch**
